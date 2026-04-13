@@ -1,0 +1,35 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <TargetFramework>net5.0</TargetFramework>
+    <IsPackable>false</IsPackable>
+    <RootNamespace>ConcurrencyBasicExample.Tests</RootNamespace>
+    <AssemblyName>ConcurrencyBasicExample.Tests</AssemblyName>
+    <!-- Test projesi olarak net isimlendirme (VSTest / dotnet test) -->
+    <IsTestProject>true</IsTestProject>
+    <!-- .NET 8+ / SDK 9: Terminal Logger bazen klasik test ciktisini inceltir; tam VSTest konsolu icin kapali -->
+    <VsTestUseMSBuildOutput>false</VsTestUseMSBuildOutput>
+    <!-- Konsolda her test + sure; MSBuild icin ; -> %3b, = -> %3d -->
+    <VSTestLogger>console%3bverbosity%3ddetailed</VSTestLogger>
+  </PropertyGroup>
+
+  <ItemGroup>
+    <PackageReference Include="FluentAssertions" Version="6.12.0" />
+    <PackageReference Include="Microsoft.NET.Test.Sdk" Version="17.2.0" />
+    <PackageReference Include="xunit" Version="2.4.2" />
+    <PackageReference Include="xunit.runner.visualstudio" Version="2.4.5">
+      <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
+      <PrivateAssets>all</PrivateAssets>
+    </PackageReference>
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Application\Application.csproj" />
+    <ProjectReference Include="..\Infrastructure\Infrastructure.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Include="xunit.runner.json" CopyToOutputDirectory="PreserveNewest" />
+  </ItemGroup>
+
+</Project>
